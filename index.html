@@ -1220,8 +1220,11 @@ document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.
 async function boot(){resize();try{await Promise.race([Promise.all([document.fonts.load('800 40px Grand','áűő'),document.fonts.load('600 40px Grand','áűő'),document.fonts.load('400 40px Patrick','áűő'),document.fonts.load('800 40px Grand','abc'),document.fonts.load('600 40px Grand','abc'),document.fonts.load('400 40px Patrick','abc')]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
   setScene(Home);const l=document.getElementById('load');l&&l.remove();requestAnimationFrame(t=>{lastT=t;frame(t)});
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-  // böngészőben (nem telepítve) az első érintésre teljes képernyő
-  addEventListener('pointerup',()=>{if(!matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches&&document.documentElement.requestFullscreen&&matchMedia('(pointer:coarse)').matches)document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})},{once:true});
+  // böngészőben (nem telepítve) érintésre teljes képernyő; ha kiléptek belőle, a következő koppintás visszahozza
+  let asked=-9999;
+  addEventListener('pointerup',e=>{const d=document.documentElement;
+    if(e.pointerType==='mouse'||G.ptr.size||!d.requestFullscreen||document.fullscreenElement||/^(INPUT|SELECT|OPTION)$/.test(e.target.tagName)||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||performance.now()-asked<1200)return;
+    asked=performance.now()||1;d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})});
 }
 boot();
 
