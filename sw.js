@@ -3,7 +3,7 @@
 const CACHE = 'sarkanykonyha-2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const ZENE = ['feszek1.mp3', 'feszek2.mp3', 'erdo1.mp3', 'erdo2.mp3', 'erdo3.mp3', 'konyha1.mp3', 'konyha2.mp3',
-  'konyha3.mp3', 'altato.mp3', 'diszko.mp3', 'hangok.flac'].map(f => 'zene/' + f);
+  'konyha3.mp3', 'altato.mp3', 'diszko.mp3', 'repul.mp3', 'hangok.flac'].map(f => 'zene/' + f);
 const friss = f => new Request(f, { cache: 'reload' });
 
 self.addEventListener('install', e => {
